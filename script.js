@@ -1,6 +1,5 @@
 const header = document.getElementById("header");
 
-<<<<<<< HEAD
 const enquiryForm = document.getElementById("enquiryForm");
 const submitBtn = document.getElementById("submitBtn");
 const formResult = document.getElementById("formResult");
@@ -42,8 +41,6 @@ enquiryForm.addEventListener('submit', async (e) => {
 });
 
 
-=======
->>>>>>> 721f1716e6546c73d32bbd44cec40c12bd668f1c
 window.addEventListener("scroll", () => {
     if (window.scrollY > 100) {
         header.classList.add("scrolled");
@@ -87,7 +84,6 @@ counters.forEach((counter) => {
     update();
 });
 
-<<<<<<< HEAD
 // document
 //     .getElementById("enquiryForm")
 //     .addEventListener("submit", function (e) {
@@ -99,16 +95,3 @@ counters.forEach((counter) => {
 
 //         this.reset();
 //     });
-=======
-document
-    .getElementById("enquiryForm")
-    .addEventListener("submit", function (e) {
-        e.preventDefault();
-
-        alert(
-            "Thank you for contacting H.S Organics. Our team will contact you shortly.",
-        );
-
-        this.reset();
-    });
->>>>>>> 721f1716e6546c73d32bbd44cec40c12bd668f1c
