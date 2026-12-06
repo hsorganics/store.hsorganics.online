@@ -1,5 +1,46 @@
 const header = document.getElementById("header");
 
+const enquiryForm = document.getElementById("enquiryForm");
+const submitBtn = document.getElementById("submitBtn");
+const formResult = document.getElementById("formResult");
+
+enquiryForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const formData = new FormData(enquiryForm);
+    formData.append("access_key", "28e05407-9694-4d34-bf09-fdd35d2b0c21");
+
+    const originalText = submitBtn.textContent;
+
+    submitBtn.textContent = "Sending...";
+    submitBtn.disabled = true;
+
+    try {
+        const response = await fetch("https://api.web3forms.com/submit", {
+            method: "POST",
+            body: formData
+        });
+
+        const data = await response.json();
+
+        if (response.ok) {
+            alert("Success! Your message has been sent.");
+            formResult.textContent =
+                "Thank you! Your enquiry has been submitted successfully.";
+            enquiryForm.reset();
+        } else {
+            alert("Error: " + data.message);
+        }
+
+    } catch (error) {
+        alert("Something went wrong. Please try again.");
+    } finally {
+        submitBtn.textContent = originalText;
+        submitBtn.disabled = false;
+    }
+});
+
+
 window.addEventListener("scroll", () => {
     if (window.scrollY > 100) {
         header.classList.add("scrolled");
@@ -43,14 +84,14 @@ counters.forEach((counter) => {
     update();
 });
 
-document
-    .getElementById("enquiryForm")
-    .addEventListener("submit", function (e) {
-        e.preventDefault();
+// document
+//     .getElementById("enquiryForm")
+//     .addEventListener("submit", function (e) {
+//         e.preventDefault();
 
-        alert(
-            "Thank you for contacting H.S Organics. Our team will contact you shortly.",
-        );
+//         alert(
+//             "Thank you for contacting H.S Organics. Our team will contact you shortly.",
+//         );
 
-        this.reset();
-    });
+//         this.reset();
+//     });

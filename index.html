@@ -83,7 +83,7 @@
               </div>
 
               <div>
-                <h3>6+</h3>
+                <h3>9+</h3>
                 <span>Products</span>
               </div>
             </div>
@@ -92,7 +92,7 @@
           <div class="col-lg-6">
             <div class="hero-product">
               <img
-                src="img/soap.jpeg"
+                src="img/organicherbalsoap.png"
                 alt="Organic Products"
                 class="img-fluid"
               />
@@ -163,7 +163,7 @@
           <div class="col-md-6 col-lg-4">
             <div class="product-card h-100">
               <img
-                src="img/soap.jpeg"
+                src="img/organicherbalsoap.png"
                 alt="Organic Soap"
               />
 
@@ -190,11 +190,11 @@
               <img
                 
                 src="img/mehndi.png"
-                alt="Bridal & Mehndi Cones"
+                alt="Bridal & Normal Mehndi Cones"
               />
 
               <div class="product-content">
-                <h3>Bridal & Mehndi Cones</h3>
+                <h3>Bridal, Normal & Practice Mehndi Cones</h3>
 
                 <p>
                   Rich colour formula prepared using carefully selected henna
@@ -214,7 +214,7 @@
           <div class="col-md-6 col-lg-4">
             <div class="product-card h-100">
               <img
-                src="https://thefiltery.com/wp-content/uploads/2023/12/best-non-toxic-natural-shampoo-bars-reviewed-on-TheFiltery.com_.jpg"
+                src="img/shampoobar.png"
                 alt="Organic Shampoo Bar"
               />
 
@@ -263,7 +263,7 @@
           <div class="col-md-6 col-lg-4">
             <div class="product-card h-100">
               <img
-                src="img/nailpaint.jpeg"
+                src="img/nailpaint.png"
                 alt="Halal Nail Paint"
               />
 
@@ -306,6 +306,30 @@
               </div>
             </div>
           </div>
+
+          <!-- Lip Tint and Blush -->
+          <div class="col-md-6 col-lg-4">
+            <div class="product-card h-100">
+              <img
+                src="img/liptintandblush.png"
+                alt="Lip Tint and Blush"
+              />
+
+              <div class="product-content">
+                <h3>Lip Tint and Blush</h3>
+
+                <p>
+                  Nourishing hair care pack designed to strengthen hair roots and support healthy, thicker-looking hair.
+                </p>
+
+                <ul>
+                  <li>Helps Reduce Hair Fall</li>
+                  <li>Supports Hair Growth</li>
+                  <li>Strengthens Hair Roots</li>
+                </ul>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -332,7 +356,7 @@
 
           <div class="col-6 col-md-3">
             <div class="stat">
-              <h3 class="counter" data-target="6">0</h3>
+              <h3 class="counter" data-target="9">0</h3>
 
               <p>Product Varieties</p>
             </div>
@@ -435,43 +459,59 @@
     </section>
 
     <!-- Enquiry Section -->
-    <section class="enquiry reveal" id="enquiry">
-      <div class="form-box">
-        <h2 class="section-title">Send an Enquiry</h2>
+<section class="enquiry reveal" id="enquiry">
+  <div class="form-box">
+    <h2 class="section-title">Send an Enquiry</h2>
 
-        <form id="enquiryForm">
-          <select required class="form-select form-select-lg">
-            <option value="">Select Product</option>
-            <option>Organic Soap</option>
-            <option>Herbal Mehndi Cone</option>
-            <option>Shampoo Bar</option>
-          </select>
+    <form id="enquiryForm">
 
-          <input
-            type="text"
-            placeholder="Full Name"
-            class="form-control form-control-lg"
-            required
-          />
+      <select name="product" required class="form-select form-select-lg">
+        <option value="">Select Product</option>
+        <option value="Organic Herbal Soap">Organic Herbal Soap</option>
+        <option value="Bridal, Normal & Practice Mehndi Cones">Bridal, Normal & Practice Mehndi Cones</option>
+        <option value="Organic Shampoo Bar">Organic Shampoo Bar</option>
+        <option value="Uptan Face Pack">Uptan Face Pack</option>
+        <option value="Halal Nail Paint">Halal Nail Paint</option>
+        <option value="Hair Growth Pack">Hair Growth Pack</option>
+        <option value="Lip Tint and Blush">Lip Tint and Blush</option>
+      </select>
 
-          <input
-            type="tel"
-            placeholder="Contact Number"
-            class="form-control form-control-lg"
-            required
-          />
+      <input
+        type="text"
+        name="full_name"
+        placeholder="Full Name"
+        class="form-control form-control-lg"
+        required
+      />
 
-          <textarea
-            placeholder="Address / Requirements"
-            class="form-control form-control-lg"
-          ></textarea>
+      <input
+        type="tel"
+        name="contact_number"
+        placeholder="Contact Number"
+        class="form-control form-control-lg"
+        required
+      />
 
-          <button class="btn btn-primary" type="submit">
-            Submit Enquiry &nbsp;<i class="fa-solid fa-arrow-right"></i>
-          </button>
-        </form>
-      </div>
-    </section>
+      <textarea
+        name="requirements"
+        placeholder="Address / Requirements"
+        class="form-control form-control-lg"
+      ></textarea>
+
+      <!-- Spam protection -->
+      <input type="checkbox" name="botcheck" style="display:none;">
+
+      <button class="btn btn-primary" type="submit" id="submitBtn">
+        Submit Enquiry &nbsp;
+        <i class="fa-solid fa-arrow-right"></i>
+      </button>
+
+      <!-- Submission status -->
+      <p id="formResult" role="status" aria-live="polite"></p>
+
+    </form>
+  </div>
+</section>
 
     <!-- Footer -->
     <footer id="contact">
