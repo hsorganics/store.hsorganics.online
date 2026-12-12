@@ -258,7 +258,7 @@ header.scrolled .nav-links a {
 .hero-product {
   position: relative;
   width: 100%;
-  overflow: hidden;
+  /* overflow: hidden; */
   border-radius: 30px;
 }
 
@@ -307,7 +307,7 @@ header.scrolled .nav-links a {
 }
 
 .badge-top {
-  top: 30px;
+  top: 45px;
   left: -20px;
 }
 
