@@ -113,6 +113,7 @@ document.addEventListener("DOMContentLoaded", function () {
     "Hair Growth Pack",
     "Lip Tint and Blush"
   ];
+  
 
   let currentIndex = 0;
   let sliderInterval;

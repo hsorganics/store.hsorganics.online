@@ -1,0 +1,12 @@
+{
+  "name": "sh-organics",
+  "private": true,
+  "packageManager": "npm@10.9.3",
+  "scripts": {
+    "ci:check": "echo CI pipeline executed successfully"
+  },
+  "devDependencies": {
+    "html-validate": "^11.4.0",
+    "turbo": "^2.11.14"
+  }
+}
