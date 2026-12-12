@@ -95,3 +95,72 @@ counters.forEach((counter) => {
 
 //         this.reset();
 //     });
+
+
+document.addEventListener("DOMContentLoaded", function () {
+
+  const slides = document.querySelectorAll(".hero-slide");
+  const indicators = document.querySelectorAll(".indicator");
+  const productName = document.getElementById("slideProductName");
+  const titleContainer = document.querySelector(".product-title");
+
+   const productNames = [
+    "Organic Herbal Soap",
+    "Bridal, Normal & Practice Mehndi Cones",
+    "Organic Shampoo Bar",
+    "Uptan Face Pack",
+    "Halal Nail Paint",
+    "Hair Growth Pack",
+    "Lip Tint and Blush"
+  ];
+
+  let currentIndex = 0;
+  let sliderInterval;
+
+  function showSlide(index) {
+
+    slides.forEach((slide, i) => {
+      slide.classList.toggle("active", i === index);
+    });
+
+    indicators.forEach((indicator, i) => {
+      indicator.classList.toggle("active", i === index);
+    });
+
+    // Animate product title
+    titleContainer.style.animation = "none";
+    void titleContainer.offsetWidth;
+
+    productName.textContent = productNames[index];
+
+    titleContainer.style.animation =
+      "titleFadeIn 1s ease forwards";
+
+    currentIndex = index;
+  }
+
+  function nextSlide() {
+    let nextIndex = (currentIndex + 1) % slides.length;
+    showSlide(nextIndex);
+  }
+
+  function startSlider() {
+    clearInterval(sliderInterval);
+    sliderInterval = setInterval(nextSlide, 5000);
+  }
+
+  indicators.forEach((indicator, index) => {
+    indicator.addEventListener("click", function () {
+      showSlide(index);
+      startSlider();
+    });
+  });
+
+  if (slides.length > 0) {
+    showSlide(0);
+    startSlider();
+  }
+
+  
+
+});
