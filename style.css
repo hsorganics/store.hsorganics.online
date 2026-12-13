@@ -253,8 +253,6 @@ header.scrolled .nav-links a {
   right: -20px;
 } */
 
-
-
 .hero-product {
   position: relative;
   width: 100%;
@@ -358,7 +356,6 @@ header.scrolled .nav-links a {
   }
 }
 
-
 /* Product Title Glass Overlay */
 .product-title {
   position: absolute;
@@ -393,6 +390,12 @@ header.scrolled .nav-links a {
   text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
 }
 
+.lbl-info {
+  color: #caffbf;
+  margin-top: 10px;
+  font-size: 20px;
+  width: 100%;
+}
 
 /* Title Animation */
 @keyframes titleFadeIn {
@@ -420,7 +423,6 @@ header.scrolled .nav-links a {
     font-size: 20px;
   }
 }
-
 
 .floating-leaf {
   position: absolute;
