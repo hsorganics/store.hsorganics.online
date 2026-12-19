@@ -1,0 +1,130 @@
+/* Footer */
+
+footer {
+  background: linear-gradient(180deg, #183a1d, #10281a);
+  color: white;
+  padding: 80px 8% 30px;
+}
+
+.ft-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1.2fr;
+  gap: 50px;
+  padding-bottom: 50px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.ft-brand h2 {
+  font-size: 1.9rem;
+  font-weight: 800;
+  margin-bottom: 14px;
+}
+
+.ft-brand p {
+  max-width: 340px;
+  color: rgba(255, 255, 255, 0.75);
+  line-height: 1.7;
+}
+
+.ft-col h3 {
+  margin-bottom: 20px;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #caffbf;
+}
+
+.ft-col a {
+  display: block;
+  margin-bottom: 12px;
+  color: rgba(255, 255, 255, 0.78);
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.ft-col a:hover {
+  color: #fff;
+  transform: translateX(5px);
+}
+
+.ft-col a i {
+  width: 22px;
+  color: #caffbf;
+}
+
+.socials {
+  display: flex;
+  gap: 12px;
+  margin: 24px 0 0;
+}
+
+.socials a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.socials a:hover {
+  background: #caffbf;
+  color: var(--dark);
+  transform: translateY(-5px);
+}
+
+.socials i {
+  font-size: 18px;
+}
+
+.ft-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 26px;
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 0.9rem;
+}
+
+.ft-bottom p {
+  margin: 0;
+}
+
+.to-top {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.to-top:hover {
+  background: #caffbf;
+  color: var(--dark);
+  transform: translateY(-4px);
+}
+
+@media (max-width: 768px) {
+  footer {
+    padding: 60px 6% 26px;
+  }
+
+  .ft-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .ft-bottom {
+    flex-direction: column;
+    text-align: center;
+  }
+}

@@ -1,0 +1,11 @@
+/* Statistics counters */
+
+.stats {
+  background: linear-gradient(135deg, #1b4332, #2e7d32);
+  color: white;
+}
+
+.stat h3 {
+  font-size: 3rem;
+  margin-bottom: 10px;
+}

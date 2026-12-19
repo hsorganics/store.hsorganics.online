@@ -1,0 +1,75 @@
+/* About / "Why choose us" section */
+
+.about {
+  background: white;
+}
+
+.feature {
+  position: relative;
+  background: linear-gradient(180deg, #fff, #f8fff7);
+  padding: 44px 32px;
+  text-align: center;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  transition: 0.4s ease;
+  overflow: hidden;
+}
+
+.feature::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--secondary), var(--primary));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s ease;
+}
+
+.feature:hover {
+  transform: translateY(-10px);
+  box-shadow: var(--shadow-lg);
+}
+
+.feature:hover::after {
+  transform: scaleX(1);
+}
+
+.feature-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  margin-bottom: 22px;
+  border-radius: 26px;
+  background: linear-gradient(135deg, #e6f5e7, #cdeccf);
+  transition: 0.4s ease;
+}
+
+.feature:hover .feature-icon {
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  transform: rotate(-6deg) scale(1.06);
+}
+
+.feature i {
+  font-size: 34px;
+  color: var(--primary);
+  transition: color 0.3s;
+}
+
+.feature:hover i {
+  color: white;
+}
+
+.feature h3 {
+  margin-bottom: 12px;
+  font-size: 1.35rem;
+  color: var(--dark);
+}
+
+.feature p {
+  color: #666;
+}

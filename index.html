@@ -1,8 +1,12 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8"/>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="HS Organics - handcrafted herbal soaps, mehndi cones, shampoo bars and more, made from nature's finest ingredients."
+    />
     <title>HS Organics | Pure Nature</title>
 
     <link
@@ -19,625 +23,59 @@
       integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC"
       crossorigin="anonymous"
     />
-    <link rel="stylesheet" href="style.css"/>
+
+    <!-- Site styles: base first, then one file per component -->
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/header.css" />
+    <link rel="stylesheet" href="css/hero.css" />
+    <link rel="stylesheet" href="css/about.css" />
+    <link rel="stylesheet" href="css/products.css" />
+    <link rel="stylesheet" href="css/stats.css" />
+    <link rel="stylesheet" href="css/testimonials.css" />
+    <link rel="stylesheet" href="css/enquiry.css" />
+    <link rel="stylesheet" href="css/footer.css" />
+    <link rel="stylesheet" href="css/faq.css" />
+    <link rel="stylesheet" href="css/whatsapp.css" />
   </head>
 
-
   <body>
-    <header
-      id="header"
-      class="d-flex justify-content-between align-items-center"
-    >
-      <a href="#" class="logo text-decoration-none"> HS Organics </a>
-
-      <nav class="nav-links d-none d-md-flex align-items-center">
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#products">Products</a>
-        <a href="#enquiry">Enquiry</a>
-        <a href="#contact">Contact</a>
-      </nav>
-    </header>
-
-    <section class="hero" id="home">
-      <div class="floating-leaf leaf1">🍃</div>
-      <div class="floating-leaf leaf2">🍃</div>
-      <div class="floating-leaf leaf3">🍃</div>
-
-      <div class="container">
-        <div class="row align-items-center">
-          <div class="col-lg-6">
-            <span class="premium-badge"> ✨ 100% Natural & Organic </span>
-
-            <h1 class="hero-title">
-              Pure Nature,
-              <span>Beautiful You</span>
-            </h1>
-
-            <p class="hero-description">
-              Discover handcrafted herbal soaps, premium mehndi cones, and
-              eco-friendly shampoo bars carefully created from nature's finest
-              ingredients.
-            </p>
-
-            <div class="hero-buttons">
-              <a href="#products" class="btn-primary-custom">
-                Explore Products
-                <i class="fa-solid fa-cart-shopping ms-2"></i>
-              </a>
-
-              <a href="#enquiry" class="btn-secondary-custom">
-                Order Now
-                <i class="fa-solid fa-arrow-right ms-2"></i>
-              </a>
-            </div>
-
-            <div class="hero-stats">
-              <div class="hero-stat-item">
-                <h3>5000+</h3>
-                <span>Happy Customers</span>
-              </div>
-
-              <div>
-                <h3>100%</h3>
-                <span>Organic</span>
-              </div>
-
-              <div>
-                <h3>9+</h3>
-                <span>Products</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- <div class="col-lg-6">
-            <div class="hero-product">
-              <img
-                src="img/organicherbalsoap.png"
-                alt="Organic Products"
-                class="img-fluid"
-              />
-
-              <div class="product-badge badge-top">🌿 Handmade</div>
-
-              <div class="product-badge badge-bottom">⭐ Bestseller</div>
-            </div>
-          </div> -->
-
-          <div class="col-lg-6">
-            <div class="hero-product">
-
-              <!-- Image Slider -->
-              <div class="hero-slider">
-
-                <img
-                  src="img/organicherbalsoap.png"
-                  alt="Organic Herbal Soap"
-                  class="hero-slide active"
-                />
-
-                <img
-                  src="img/mehndi.png"
-                  alt="Organic Shampoo"
-                  class="hero-slide"
-                />
-
-                <img
-                  src="img/shampoobar.png"
-                  alt="Organic Hair Oil"
-                  class="hero-slide"
-                />
-
-                <img
-                  src="img/ubtan.jpeg"
-                  alt="Organic Products"
-                  class="hero-slide"
-                />
-
-                <img
-                  src="img/nailpaint.png"
-                  alt="Organic Products"
-                  class="hero-slide"
-                />
-
-                <img
-                  src="img/hairgrowthpack.jpeg"
-                  alt="Organic Products"
-                  class="hero-slide"
-                />
-
-                <img
-                  src="img/liptintandblush.png"
-                  alt="Organic Products"
-                  class="hero-slide"
-                />
-
-                <div class="product-title">
-                  <span id="slideProductName">Organic Herbal Soap</span>
-                </div>
-
-              </div>
-
-              <!-- Product Badges -->
-              <div class="product-badge badge-top">🌿 Handmade</div>
-              <div class="product-badge badge-bottom">Chemical Free 🌿</div>
-
-              <!-- Slider Indicators -->
-              <div class="slider-indicators">
-                <span class="indicator active"></span>
-                <span class="indicator"></span>
-                <span class="indicator"></span>
-                <span class="indicator"></span>
-                <span class="indicator"></span>
-                <span class="indicator"></span>
-                <span class="indicator"></span>
-              </div>
-
-            </div>
-            <label class="lbl-info text-center">Special Pricing Available on Bulk Orders <i class="fa-solid fa-exclamation"></i></label>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="about reveal" id="about">
-      <div class="container">
-        <h2 class="section-title">Why Choose HS Organics?</h2>
-
-        <p class="section-subtitle">
-          Nature-powered skincare and haircare crafted with purity, passion and
-          sustainability.
-        </p>
-
-        <div class="row g-4">
-          <div class="col-md-6 col-lg-4">
-            <div class="feature h-100">
-              <i class="fas fa-leaf"></i>
-
-              <h3>100% Organic</h3>
-
-              <p>Natural herbs, oils and plant-based ingredients.</p>
-            </div>
-          </div>
-
-          <div class="col-md-6 col-lg-4">
-            <div class="feature h-100">
-              <i class="fas fa-heart"></i>
-
-              <h3>Chemical Free</h3>
-
-              <p>No parabens, sulphates or harmful chemicals.</p>
-            </div>
-          </div>
-
-          <div class="col-md-6 col-lg-4">
-            <div class="feature h-100">
-              <i class="fas fa-spa"></i>
-
-              <h3>Skin Friendly</h3>
-
-              <p>Suitable for everyday use and all skin types.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="products reveal" id="products">
-      <div class="container">
-        <h2 class="section-title">Featured Products</h2>
-
-        <p class="section-subtitle">
-          Discover our most loved herbal care products made with nature's finest
-          ingredients.
-        </p>
-
-        <div class="row g-4">
-          <!-- Soap -->
-          <div class="col-md-6 col-lg-4">
-            <div class="product-card h-100">
-              <img
-                src="img/organicherbalsoap.png"
-                alt="Organic Soap"
-              />
-
-              <div class="product-content">
-                <h3>Organic Herbal Soap</h3>
-
-                <p>
-                  Deep cleansing soap enriched with herbal extracts and
-                  nourishing oils.
-                </p>
-
-                <ul>
-                  <li>Tan & Acne Removal</li>
-                  <li>Healty & Brighter Skin</li>
-                  <li>Handmade Quality</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
-          <!-- Mehndi -->
-          <div class="col-md-6 col-lg-4">
-            <div class="product-card h-100">
-              <img
-                src="img/mehndi.png"
-                alt="Bridal & Normal Mehndi Cones"
-              />
-
-              <div class="product-content">
-                <h3>Bridal, Normal & Practice Mehndi Cones</h3>
-
-                <p>
-                  Rich colour formula prepared using carefully selected henna
-                  leaves.
-                </p>
-
-                <ul>
-                  <li>Dark Stain</li>
-                  <li>Chemical Free</li>
-                  <li>Long Lasting</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
-          <!-- Shampoo -->
-          <div class="col-md-6 col-lg-4">
-            <div class="product-card h-100">
-              <img
-                src="img/shampoobar.png"
-                alt="Organic Shampoo Bar"
-              />
-
-              <div class="product-content">
-                <h3>Organic Shampoo Bar</h3>
-
-                <p>
-                  Eco-conscious shampoo bar for healthy, shiny and stronger
-                  hair.
-                </p>
-
-                <ul>
-                  <li>Reduces Hair Fall</li>
-                  <li>Shiny Hair</li>
-                  <li>Supports Hair Growth</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
-          <!-- Ubtan -->
-          <div class="col-md-6 col-lg-4">
-            <div class="product-card h-100">
-              <img
-                src="img/ubtan.jpeg"
-                alt="Ubtan"
-              />
-
-              <div class="product-content">
-                <h3>Uptan Face Pack</h3>
-
-                <p>
-                  Absorbs access oil and deep cleansing, gives you clear, hydrated and glowing skin.
-                </p>
-
-                <ul>
-                  <li>Reduces Pigmentation and Oil</li>
-                  <li>Even Tone Skin</li>
-                  <li>Suitable for Kids,Adults and all Skin Types</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
-          <!-- Halal Nail Paint -->
-          <div class="col-md-6 col-lg-4">
-            <div class="product-card h-100">
-              <img
-                src="img/nailpaint.png"
-                alt="Halal Nail Paint"
-              />
-
-              <div class="product-content">
-                <h3>Halal Nail Paint</h3>
-
-                <p>
-                  Breathable paint for beautiful, vibrant and well-groomed nails. Not a nail polish but Mehndi.
-                </p>
-
-                <ul>
-                  <li>Chemical Free</li>
-                  <li>Washable With Water</li>
-                  <li>Quick Color Application</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
-          <!-- Hair Growth Pack -->
-          <div class="col-md-6 col-lg-4">
-            <div class="product-card h-100">
-              <img
-                src="img/hairgrowthpack.jpeg"
-                alt="Hair Growth Pack"
-              />
-
-              <div class="product-content">
-                <h3>Hair Growth Pack</h3>
-
-                <p>
-                  Nourishing hair care pack designed to strengthen hair roots and support healthy, thicker-looking hair.
-                </p>
-
-                <ul>
-                  <li>Helps Reduce Hair Fall</li>
-                  <li>Supports Hair Growth</li>
-                  <li>Strengthens Hair Roots</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
-          <!-- Lip Tint and Blush -->
-          <div class="col-md-6 col-lg-4">
-            <div class="product-card h-100">
-              <img
-                src="img/liptintandblush.png"
-                alt="Lip Tint and Blush"
-              />
-
-              <div class="product-content">
-                <h3>Lip Tint and Blush</h3>
-
-                <p>
-                  A lightweight, multi-purpose tint that adds a natural flush of colour to your lips and cheeks for a fresh, radiant look.
-                </p>
-
-                <ul>
-                  <li>Natural-Looking Colour</li>
-                  <li>Dual Use for Lips and Cheeks</li>
-                  <li>Smooth and Easy Application</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Statistics -->
-    <section class="stats">
-      <div class="container">
-        <div class="row text-center g-4">
-          <div class="col-6 col-md-3">
-            <div class="stat">
-              <h3 class="counter" data-target="5000">0</h3>
-
-              <p>Happy Customers</p>
-            </div>
-          </div>
-
-          <div class="col-6 col-md-3">
-            <div class="stat">
-              <h3 class="counter" data-target="100">0</h3>
-
-              <p>% Organic Ingredients</p>
-            </div>
-          </div>
-
-          <div class="col-6 col-md-3">
-            <div class="stat">
-              <h3 class="counter" data-target="9">0</h3>
-
-              <p>Product Varieties</p>
-            </div>
-          </div>
-
-          <div class="col-6 col-md-3">
-            <div class="stat">
-              <h3 class="counter" data-target="5">0</h3>
-
-              <p>Star Rating</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Testimonials -->
-    <section class="testimonials reveal">
-      <div class="container">
-        <h2 class="section-title">Customer Reviews</h2>
-
-        <div class="row g-4">
-          <div class="col-lg-4">
-            <div class="testimonial h-100">
-              <div class="stars">★★★★★</div>
-
-              <p>
-                The soap feels luxurious and natural. My skin feels soft after
-                every wash.
-              </p>
-
-              <strong> Riya M. </strong>
-            </div>
-          </div>
-
-          <div class="col-lg-4">
-            <div class="testimonial h-100">
-              <div class="stars">★★★★★</div>
-
-              <p>
-                Best herbal shampoo bar I have used. Hair feels stronger and
-                healthier.
-              </p>
-
-              <strong> Ankit P. </strong>
-            </div>
-          </div>
-
-          <div class="col-lg-4">
-            <div class="testimonial h-100">
-              <div class="stars">★★★★★</div>
-
-              <p>
-                The mehndi cone gives amazing colour and smooth application.
-              </p>
-
-              <strong> Neha S. </strong>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- FAQ -->
-    <section class="faq reveal">
-      <div class="container">
-        <h2 class="section-title">Frequently Asked Questions</h2>
-
-        <div class="row">
-          <div class="col-12">
-            <div class="card border-0 shadow-sm mb-3">
-              <div class="card-body">
-                <h5>Are your products chemical free?</h5>
-                <p class="mb-0">
-                  Yes, all products are created using natural ingredients and
-                  herbal extracts.
-                </p>
-              </div>
-            </div>
-
-            <div class="card border-0 shadow-sm mb-3">
-              <div class="card-body">
-                <h5>Do you provide bulk orders?</h5>
-                <p class="mb-0">Yes, we accept wholesale and bulk enquiries.</p>
-              </div>
-            </div>
-
-            <div class="card border-0 shadow-sm">
-              <div class="card-body">
-                <h5>Are your products suitable for sensitive skin?</h5>
-                <p class="mb-0">
-                  Yes, our products are formulated to be gentle and
-                  skin-friendly.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Enquiry Section -->
-    <section class="enquiry reveal" id="enquiry">
-      <div class="form-box">
-        <h2 class="section-title">Send an Enquiry</h2>
-
-        <form id="enquiryForm">
-
-          <select name="product" required class="form-select form-select-lg">
-            <option value="">Select Product</option>
-            <option value="Organic Herbal Soap">Organic Herbal Soap</option>
-            <option value="Bridal, Normal & Practice Mehndi Cones">Bridal, Normal & Practice Mehndi Cones</option>
-            <option value="Organic Shampoo Bar">Organic Shampoo Bar</option>
-            <option value="Uptan Face Pack">Uptan Face Pack</option>
-            <option value="Halal Nail Paint">Halal Nail Paint</option>
-            <option value="Hair Growth Pack">Hair Growth Pack</option>
-            <option value="Lip Tint and Blush">Lip Tint and Blush</option>
-          </select>
-
-          <input
-            type="text"
-            name="full_name"
-            placeholder="Full Name"
-            class="form-control form-control-lg"
-            required
-          />
-
-          <input
-            type="tel"
-            name="contact_number"
-            placeholder="Contact Number"
-            class="form-control form-control-lg"
-            required
-          />
-
-          <textarea
-            name="requirements"
-            placeholder="Address / Requirements"
-            class="form-control form-control-lg"
-          ></textarea>
-
-          <!-- Spam protection -->
-          <input type="checkbox" name="botcheck" style="display:none;">
-
-          <button class="btn btn-primary" type="submit" id="submitBtn">
-            Submit Enquiry &nbsp;
-            <i class="fa-solid fa-arrow-right"></i>
-          </button>
-
-          <!-- Submission status -->
-          <p id="formResult" role="status" aria-live="polite"></p>
-
-        </form>
-      </div>
-    </section>
-
-    <!-- Footer -->
-    <footer id="contact">
-      <div class="container">
-        <div class="row justify-content-center">
-          <div class="col-lg-8">
-            <h2 class="fw-bold mb-3">HS Organics</h2>
-
-            <p class="mb-4">
-              Natural Lifestyle Products Made With Love & Purity.
-            </p>
-
-            <div class="socials">
-              <a href="#" aria-label="Facebook">
-                <i class="fab fa-facebook-f"></i>
-              </a>
-
-              <a href="#" aria-label="Instagram">
-                <i class="fab fa-instagram"></i>
-              </a>
-
-              <a href="#" aria-label="WhatsApp">
-                <i class="fab fa-whatsapp"></i>
-              </a>
-
-              <a href="#" aria-label="YouTube">
-                <i class="fab fa-youtube"></i>
-              </a>
-            </div>
-
-            <div class="mt-4">
-              <p class="mb-2">📞 +91 8169388270 / +91 9892687499</p>
-
-              <p class="mb-2">✉ info@hsorganics.com</p>
-            </div>
-
-            <hr class="my-4 opacity-25"/>
-
-            <p class="mb-0">© 2026 HS Organics. All Rights Reserved.</p>
-          </div>
-        </div>
-      </div>
-    </footer>
-
-    <!-- WhatsApp Floating Button -->
-    <a href="https://wa.me/8169388270" class="whatsapp-float" target="_blank">
-      <i class="fab fa-whatsapp"></i>
-    </a>
+    <!-- Each placeholder is replaced by the matching file in components/ (see js/components.js) -->
+    <div data-component="header"></div>
+    <main>
+      <div data-component="hero"></div>
+      <div data-component="about"></div>
+      <div data-component="products"></div>
+      <div data-component="stats"></div>
+      <div data-component="testimonials"></div>
+      <div data-component="faq"></div>
+      <div data-component="enquiry"></div>
+    </main>
+    <div data-component="footer"></div>
+    <div data-component="whatsapp-button"></div>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+      crossorigin="anonymous"
+    ></script>
+    <!-- 1. component system  2. components (HTML)  3. behaviour  4. main -->
+    <script src="js/components.js"></script>
+    <script src="components/header.js"></script>
+    <script src="components/hero.js"></script>
+    <script src="components/about.js"></script>
+    <script src="components/products.js"></script>
+    <script src="components/stats.js"></script>
+    <script src="components/testimonials.js"></script>
+    <script src="components/faq.js"></script>
+    <script src="components/enquiry.js"></script>
+    <script src="components/footer.js"></script>
+    <script src="components/whatsapp-button.js"></script>
+    <script src="js/navbar.js"></script>
+    <script src="js/scroll-effects.js"></script>
+    <script src="js/counters.js"></script>
+    <script src="js/product-cards.js"></script>
+    <script src="js/faq.js"></script>
+    <script src="js/enquiry-form.js"></script>
+    <script src="js/main.js"></script>
   </body>
-  <script
-    src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
-    integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
-    crossorigin="anonymous"
-  ></script>
-  <script src="script.js"></script>
 </html>
