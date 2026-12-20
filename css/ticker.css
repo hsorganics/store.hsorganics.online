@@ -1,0 +1,102 @@
+/* Scrolling promise strip under the hero */
+
+.ticker {
+  position: relative;
+  overflow: hidden;
+  background: #fff;
+  border-bottom: 1px solid rgba(46, 125, 50, 0.12);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+}
+
+/* soft fade at both edges */
+.ticker::before,
+.ticker::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 90px;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.ticker::before {
+  left: 0;
+  background: linear-gradient(90deg, #fff, transparent);
+}
+
+.ticker::after {
+  right: 0;
+  background: linear-gradient(-90deg, #fff, transparent);
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  padding: 18px 0;
+  animation: tickerMove 32s linear infinite;
+}
+
+.ticker:hover .ticker-track {
+  animation-play-state: paused;
+}
+
+.ticker-group {
+  display: flex;
+  flex: none;
+  list-style: none;
+}
+
+.ticker-group li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 34px;
+  white-space: nowrap;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--dark);
+}
+
+.ticker-group li i {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #e6f5e7;
+  color: var(--primary);
+  font-size: 0.85rem;
+}
+
+/* dot between items */
+.ticker-group li::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin-left: 34px;
+  border-radius: 50%;
+  background: var(--secondary);
+}
+
+@keyframes tickerMove {
+  to {
+    transform: translateX(-50%); /* the track holds two identical groups */
+  }
+}
+
+@media (max-width: 576px) {
+  .ticker-group li {
+    padding: 0 22px;
+  }
+
+  .ticker-group li::after {
+    margin-left: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track {
+    animation: none;
+  }
+}

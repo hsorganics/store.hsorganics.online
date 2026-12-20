@@ -22,13 +22,15 @@ registerComponent(
   "faq",
   `
 <section class="faq reveal" id="faq">
+  <!-- floating question marks (decorative) -->
+  <div class="deco deco-q" aria-hidden="true"><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span></div>
   <div class="container">
     <div class="faq-layout">
 
       <div class="faq-intro">
         <span class="eyebrow">Got questions?</span>
         <h2 class="section-title">Frequently Asked Questions</h2>
-        <p>Everything you need to know before you order. Can't find your answer? Send us a message and we'll help.</p>
+        <p class="m-0">Everything you need to know before you order. Can't find your answer? Send us a message and we'll help.</p>
         <a href="#enquiry" class="faq-cta">
           Ask us anything <i class="fa-solid fa-arrow-right"></i>
         </a>
@@ -45,7 +47,7 @@ registerComponent(
               <span class="faq-chevron"><i class="fa-solid fa-plus"></i></span>
             </button>
             <div class="faq-a" id="faq-a-${i}" role="region" aria-labelledby="faq-q-${i}">
-              <div><p>${f.a}</p></div>
+              <div><p class="m-0">${f.a}</p></div>
             </div>
           </div>`,
         ).join("")}

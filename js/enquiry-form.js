@@ -1,6 +1,5 @@
-// Enquiry form submission via Web3Forms (shows inline status instead of pop-ups).
-
-const ACCESS_KEY = "28e05407-9694-4d34-bf09-fdd35d2b0c21";
+// Enquiry form: sends the customer's details plus any products/quantities they picked
+// (the picker and the cart are the same thing - see js/cart.js).
 
 function initEnquiryForm() {
   const form = document.getElementById("enquiryForm");
@@ -17,39 +16,40 @@ function initEnquiryForm() {
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
-
-    // native validation messages (the form has "novalidate" so we trigger it ourselves)
     if (!form.reportValidity()) return;
 
-    const formData = new FormData(form);
-    formData.append("access_key", ACCESS_KEY);
+    const data = Object.fromEntries(new FormData(form));
+    if (data.botcheck) return; // spam trap
+
+    const items = Cart.items();
+    const hasItems = items.length > 0;
 
     const originalLabel = label.textContent;
     label.textContent = "Sending...";
     submitBtn.disabled = true;
     formResult.className = "";
 
-    try {
-      const response = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        body: formData,
-      });
-      const data = await response.json();
+    const result = await sendToWeb3Forms({
+      subject: hasItems
+        ? `New enquiry with ${items.length} product${items.length > 1 ? "s" : ""} from ${data.full_name} - ${SITE.brand}`
+        : `New enquiry from ${data.full_name} - ${SITE.brand}`,
+      from_name: SITE.brand,
+      full_name: data.full_name,
+      contact_number: data.contact_number,
+      requirements: data.requirements || "-",
+      order_items: hasItems ? cartLines(items) : "No products selected",
+      order_total: hasItems ? money(Cart.total()) + " (estimated)" : "-",
+    });
 
-      if (response.ok) {
-        showStatus(
-          "Thank you! Your enquiry has been submitted successfully.",
-          "success",
-        );
-        form.reset();
-      } else {
-        showStatus("Error: " + data.message, "error");
-      }
-    } catch (error) {
-      showStatus("Something went wrong. Please try again.", "error");
-    } finally {
-      label.textContent = originalLabel;
-      submitBtn.disabled = false;
+    label.textContent = originalLabel;
+    submitBtn.disabled = false;
+
+    if (result.ok) {
+      showStatus("Thank you! Your enquiry has been submitted successfully.", "success");
+      form.reset();
+      Cart.clear();
+    } else {
+      showStatus("Error: " + (result.message || "please try again."), "error");
     }
   });
 }

@@ -20,6 +20,10 @@
   font-size: 2.6rem;
 }
 
+.faq-intro .section-title::after {
+  margin-left: 0;
+}
+
 .faq-intro p {
   color: #666;
   line-height: 1.8;
@@ -178,6 +182,10 @@
   .faq-intro .section-title {
     text-align: center;
     font-size: 2.2rem;
+  }
+
+  .faq-intro .section-title::after {
+    margin-left: auto;
   }
 }
 

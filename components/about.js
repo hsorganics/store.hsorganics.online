@@ -3,6 +3,8 @@ registerComponent(
   "about",
   `
 <section class="about reveal" id="about">
+  <!-- morphing background shapes (decorative) -->
+  <div class="deco" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span></div>
   <div class="container">
     <span class="eyebrow">About Us</span>
     <h2 class="section-title">Why Choose HS Organics?</h2>

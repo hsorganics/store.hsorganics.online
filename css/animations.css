@@ -1,0 +1,398 @@
+/* Extra animations - one distinct look per section.
+   (The Reviews section keeps its own drifting-cards animation in testimonials.css.)
+
+   Every section here has:
+     1. a different background animation, and
+     2. a different "entrance" style for its cards when you scroll to it.            */
+
+.about,
+.products,
+.stats,
+.faq,
+.enquiry {
+  position: relative;
+  overflow: hidden;
+}
+
+.about > .container,
+.products > .container,
+.stats > .container,
+.faq > .container,
+.enquiry > .container {
+  position: relative;
+  z-index: 1;
+}
+
+.deco {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* =====================================================================
+   ABOUT: morphing blobs  +  spinning dashed ring around each icon
+   Entrance: cards flip down into place
+   ===================================================================== */
+.blob {
+  position: absolute;
+  width: 380px;
+  height: 380px;
+  background: linear-gradient(135deg, rgba(129, 199, 132, 0.3), rgba(202, 255, 191, 0.2));
+  animation:
+    blobMorph 14s ease-in-out infinite,
+    blobSpin 45s linear infinite;
+}
+
+.b1 {
+  top: -120px;
+  left: -110px;
+}
+
+.b2 {
+  right: -130px;
+  bottom: -150px;
+  width: 460px;
+  height: 460px;
+  background: linear-gradient(135deg, rgba(255, 213, 79, 0.22), rgba(129, 199, 132, 0.2));
+  animation-delay: -6s, -10s;
+}
+
+@keyframes blobMorph {
+  0%, 100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+  50% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+}
+
+@keyframes blobSpin {
+  to { transform: rotate(360deg); }
+}
+
+.feature-icon {
+  position: relative;
+}
+
+.feature-icon::before {
+  content: "";
+  position: absolute;
+  inset: -9px;
+  border: 2px dashed rgba(46, 125, 50, 0.4);
+  border-radius: 32px;
+  animation: ringSpin 16s linear infinite;
+}
+
+.feature:hover .feature-icon::before {
+  border-color: rgba(46, 125, 50, 0.9);
+  animation-duration: 5s;
+}
+
+@keyframes ringSpin {
+  to { transform: rotate(360deg); }
+}
+
+.feature-icon i {
+  display: inline-block;
+  animation: iconSway 3.5s ease-in-out infinite;
+}
+
+.feature:nth-child(2) .feature-icon i,
+.col-md-6:nth-child(2) .feature-icon i {
+  animation-delay: -1.2s;
+}
+
+.col-md-6:nth-child(3) .feature-icon i {
+  animation-delay: -2.4s;
+}
+
+@keyframes iconSway {
+  0%, 100% { transform: rotate(-7deg) translateY(0); }
+  50% { transform: rotate(7deg) translateY(-4px); }
+}
+
+.about.reveal.active .rv-item {
+  transform-origin: top center;
+  animation-name: flipIn;
+}
+
+@keyframes flipIn {
+  from { opacity: 0; transform: perspective(900px) rotateX(-75deg) translateY(30px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* =====================================================================
+   PRODUCTS: drifting dot grid  +  a slow light sweep across the section
+   Entrance: cards rise with a little tilt.  Hover: shine over the photo
+   ===================================================================== */
+.products::before,
+.products::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.products::before {
+  background-image: radial-gradient(rgba(46, 125, 50, 0.16) 2px, transparent 2.6px);
+  background-size: 36px 36px;
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 18%, #000 82%, transparent);
+  mask-image: linear-gradient(180deg, transparent, #000 18%, #000 82%, transparent);
+  animation: dotsDrift 30s linear infinite;
+}
+
+.products::after {
+  background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, 0.75) 50%, transparent 62%);
+  background-size: 300% 100%;
+  animation: lightSweep 11s ease-in-out infinite;
+}
+
+@keyframes dotsDrift {
+  to { background-position: 72px 36px; }
+}
+
+@keyframes lightSweep {
+  0% { background-position: 150% 0; }
+  60%, 100% { background-position: -50% 0; }
+}
+
+.products.reveal.active .rv-item {
+  animation-name: riseTilt;
+}
+
+@keyframes riseTilt {
+  from { opacity: 0; transform: translateY(70px) rotate(3deg) scale(0.94); }
+  to { opacity: 1; transform: none; }
+}
+
+.pc-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, 0.45) 50%, transparent 65%);
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+
+.flip-card:hover .pc-media::after {
+  transform: translateX(120%);
+  transition: transform 0.9s ease;
+}
+
+/* =====================================================================
+   STATS: radar sweep + pulsing rings behind the numbers
+   Entrance: numbers pop in with a bounce
+   ===================================================================== */
+.stats::before,
+.stats::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.stats::before {
+  width: 1000px;
+  height: 1000px;
+  margin: -500px 0 0 -500px;
+  background: repeating-radial-gradient(circle, rgba(255, 255, 255, 0.09) 0 2px, transparent 2px 110px);
+  animation: sonar 8s ease-out infinite;
+}
+
+.stats::after {
+  width: 1300px;
+  height: 1300px;
+  margin: -650px 0 0 -650px;
+  background: conic-gradient(from 0deg, transparent 0 72%, rgba(202, 255, 191, 0.2) 92%, transparent 100%);
+  animation: radar 12s linear infinite;
+}
+
+@keyframes sonar {
+  from { transform: scale(0.45); opacity: 0.9; }
+  to { transform: scale(1); opacity: 0; }
+}
+
+@keyframes radar {
+  to { transform: rotate(360deg); }
+}
+
+.stats.reveal.active .rv-item {
+  animation-name: popIn;
+  animation-duration: 0.9s;
+  animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.3); }
+  to { opacity: 1; transform: none; }
+}
+
+.stat h3 {
+  text-shadow: 0 0 24px rgba(202, 255, 191, 0.35);
+}
+
+/* =====================================================================
+   FAQ: big question marks slowly turning and fading
+   Entrance: items slide in from alternating sides
+   ===================================================================== */
+.deco-q span {
+  position: absolute;
+  font-weight: 800;
+  line-height: 1;
+  color: rgba(46, 125, 50, 0.08);
+  animation: qSpin var(--dur, 20s) ease-in-out var(--delay, 0s) infinite;
+}
+
+.deco-q span:nth-child(1) { left: 4%;  top: 10%; font-size: 150px; --dur: 22s; }
+.deco-q span:nth-child(2) { left: 30%; top: 70%; font-size: 90px;  --dur: 18s; --delay: -5s; }
+.deco-q span:nth-child(3) { left: 52%; top: 4%;  font-size: 120px; --dur: 26s; --delay: -9s; }
+.deco-q span:nth-child(4) { left: 74%; top: 72%; font-size: 170px; --dur: 24s; --delay: -3s; }
+.deco-q span:nth-child(5) { left: 90%; top: 14%; font-size: 100px; --dur: 20s; --delay: -12s; }
+.deco-q span:nth-child(6) { left: 14%; top: 48%; font-size: 70px;  --dur: 16s; --delay: -7s; }
+
+@keyframes qSpin {
+  0%, 100% { transform: rotate(-18deg) translateY(0) scale(1); }
+  50% { transform: rotate(18deg) translateY(-30px) scale(1.12); }
+}
+
+.faq.reveal.active .faq-item:nth-child(odd) {
+  animation-name: slideFromLeft;
+}
+
+.faq.reveal.active .faq-item:nth-child(even) {
+  animation-name: slideFromRight;
+}
+
+@keyframes slideFromLeft {
+  from { opacity: 0; transform: translateX(-80px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes slideFromRight {
+  from { opacity: 0; transform: translateX(80px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* =====================================================================
+   ENQUIRY: flowing gradient background + a paper plane that flies across
+   Entrance: the green panel slides in from the left, the form from the right
+   ===================================================================== */
+.enquiry {
+  background: linear-gradient(120deg, #f1faf1, #e6f5e7, #fdf8dc, #e6f5e7, #f1faf1);
+  background-size: 300% 300%;
+  animation: meshShift 20s ease-in-out infinite;
+}
+
+@keyframes meshShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.plane {
+  position: absolute;
+  left: -80px;
+  top: 14%;
+  font-size: 30px;
+  color: rgba(46, 125, 50, 0.4);
+  animation: planeFly 16s ease-in-out infinite;
+}
+
+@keyframes planeFly {
+  0% { transform: translate(0, 60px) rotate(8deg); opacity: 0; }
+  8% { opacity: 1; }
+  50% { transform: translate(55vw, -50px) rotate(-12deg); }
+  92% { opacity: 1; }
+  100% { transform: translate(115vw, 40px) rotate(6deg); opacity: 0; }
+}
+
+.enq-info {
+  background-size: 220% 220%;
+  animation: meshShift 14s ease-in-out infinite;
+}
+
+.enquiry.reveal.active .enq-info {
+  animation:
+    slideFromLeft 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s backwards,
+    meshShift 14s ease-in-out 1s infinite;
+}
+
+.enquiry.reveal.active .enq-form {
+  animation-name: slideFromRight;
+}
+
+.enq-ico {
+  animation: ringPulse 2.8s ease-out infinite;
+}
+
+.enq-contact li:nth-child(2) .enq-ico { animation-delay: 0.5s; }
+.enq-contact li:nth-child(3) .enq-ico { animation-delay: 1s; }
+
+@keyframes ringPulse {
+  0% { box-shadow: 0 0 0 0 rgba(202, 255, 191, 0.5); }
+  70%, 100% { box-shadow: 0 0 0 14px rgba(202, 255, 191, 0); }
+}
+
+/* =====================================================================
+   FOOTER: moving wave along the top edge
+   Entrance: columns fade up
+   ===================================================================== */
+footer {
+  position: relative;
+}
+
+.ft-wave {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 56px;
+  overflow: hidden;
+  transform: translateY(-99%);
+  pointer-events: none;
+}
+
+.ft-wave svg {
+  display: block;
+  width: 200%;
+  height: 100%;
+  fill: #183a1d;
+  animation: waveMove 14s linear infinite;
+}
+
+@keyframes waveMove {
+  to { transform: translateX(-50%); } /* two identical halves, so it loops seamlessly */
+}
+
+.socials a {
+  animation: softPulse 3.5s ease-in-out infinite;
+}
+
+.socials a:nth-child(2) { animation-delay: 0.4s; }
+.socials a:nth-child(3) { animation-delay: 0.8s; }
+.socials a:nth-child(4) { animation-delay: 1.2s; }
+
+@keyframes softPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(202, 255, 191, 0); }
+  50% { box-shadow: 0 0 0 8px rgba(202, 255, 191, 0.12); }
+}
+
+/* ---------- respect "reduce motion" ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .blob,
+  .feature-icon::before,
+  .feature-icon i,
+  .products::before,
+  .products::after,
+  .stats::before,
+  .stats::after,
+  .deco-q span,
+  .enquiry,
+  .plane,
+  .enq-info,
+  .enq-ico,
+  .ft-wave svg,
+  .socials a {
+    animation: none !important;
+  }
+}

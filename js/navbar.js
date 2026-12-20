@@ -42,7 +42,15 @@ function initNavbar() {
   });
 
   /* ---- header background once the page is scrolled ---- */
-  const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 100);
+  const progress = document.getElementById("scrollProgress");
+  const onScroll = () => {
+    header.classList.toggle("scrolled", window.scrollY > 100);
+
+    if (progress) {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.transform = `scaleX(${max > 0 ? Math.min(window.scrollY / max, 1) : 0})`;
+    }
+  };
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 

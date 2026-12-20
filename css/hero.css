@@ -88,19 +88,168 @@
   position: relative;
 }
 
-.hero-product img {
-  width: 100%;
+/* ---------- auto-sliding product showcase ---------- */
+.hero-slider {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 7 / 5;
   border-radius: 30px;
+  background: #0f5132;
   box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+  touch-action: pan-y;
+  isolation: isolate;
 }
 
+.hs-track {
+  display: flex;
+  height: 100%;
+  transition: transform 0.9s cubic-bezier(0.65, 0, 0.25, 1);
+  will-change: transform;
+}
+
+.hs-slide {
+  position: relative;
+  flex: 0 0 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+.hs-slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.14);
+  transition: transform 6s ease-out;
+  user-select: none;
+}
+
+/* slow zoom-out on the slide that is showing */
+.hs-slide.active img {
+  transform: scale(1);
+}
+
+/* darken the bottom so the caption and dots always read well */
+.hs-slide::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(8, 30, 14, 0.55), transparent 55%);
+  pointer-events: none;
+}
+
+.hs-caption {
+  position: absolute;
+  left: 50%;
+  bottom: 18%;
+  z-index: 2;
+  width: min(72%, 440px);
+  padding: 18px 26px;
+  text-align: center;
+  color: #fff;
+  font-size: clamp(1rem, 1.6vw, 1.45rem);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 22px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+  opacity: 0;
+  transform: translate(-50%, 24px);
+  transition:
+    opacity 0.6s ease,
+    transform 0.7s ease;
+}
+
+.hs-slide.active .hs-caption {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  transition-delay: 0.45s;
+}
+
+/* pagination: the active pill is longer and fills up over the slide interval */
+.hs-dots {
+  position: absolute;
+  left: 50%;
+  bottom: 22px;
+  z-index: 3;
+  display: flex;
+  gap: 8px;
+  transform: translateX(-50%);
+}
+
+.hs-dot {
+  position: relative;
+  width: 26px;
+  height: 5px;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.45);
+  overflow: hidden;
+  cursor: pointer;
+  transition:
+    width 0.5s ease,
+    background 0.3s;
+}
+
+/* bigger tap target without changing how it looks */
+.hs-dot::before {
+  content: "";
+  position: absolute;
+  inset: -12px -3px;
+}
+
+.hs-dot:hover {
+  background: rgba(255, 255, 255, 0.75);
+}
+
+.hs-dot:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.hs-dot.active {
+  width: 48px;
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.hs-dot.active::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  border-radius: 5px;
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: dotFill var(--interval, 5s) linear forwards;
+}
+
+.hero-slider.is-paused .hs-dot.active::after {
+  animation-play-state: paused;
+}
+
+@keyframes dotFill {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* floating badges around the slider */
 .product-badge {
   position: absolute;
+  z-index: 4;
   background: white;
   padding: 12px 20px;
   border-radius: 40px;
   font-weight: 600;
   box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+  animation: badgeBob 5s ease-in-out infinite;
 }
 
 .badge-top {
@@ -111,6 +260,17 @@
 .badge-bottom {
   bottom: 30px;
   right: -20px;
+  animation-delay: -2.5s;
+}
+
+@keyframes badgeBob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
 }
 
 .floating-leaf {
@@ -174,174 +334,163 @@
   }
 }
 
-
+/* ---------- entrance animations (run once when the page loads) ---------- */
+.hero .premium-badge,
+.hero-title,
+.hero-description,
+.hero-buttons,
+.hero-stats,
 .hero-product {
-  position: relative;
-  width: 100%;
-  /* overflow: hidden; */
-  border-radius: 30px;
-}
-
-/* Slider Container */
-.hero-slider {
-  position: relative;
-  width: 100%;
-  height: 450px;
-  overflow: hidden;
-  border-radius: 30px;
-  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
-}
-
-/* Slider Images */
-.hero-slide {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 30px;
-
   opacity: 0;
-  transform: scale(1.08);
-  transition:
-    opacity 1s ease-in-out,
-    transform 5s ease-in-out;
+  animation: heroIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-/* Active Image */
-.hero-slide.active {
-  opacity: 1;
-  transform: scale(1);
-  z-index: 1;
+.hero .premium-badge { animation-delay: 0.15s; }
+.hero-title { animation-delay: 0.3s; }
+.hero-description { animation-delay: 0.45s; }
+.hero-buttons { animation-delay: 0.6s; }
+.hero-stats { animation-delay: 0.75s; }
+.hero-product { animation-name: heroInRight; animation-delay: 0.4s; animation-duration: 1.1s; }
+
+@keyframes heroIn {
+  from { opacity: 0; transform: translateY(34px); }
+  to   { opacity: 1; transform: none; }
 }
 
-/* Product Badges */
-.product-badge {
+@keyframes heroInRight {
+  from { opacity: 0; transform: translateX(60px) scale(0.96); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* shimmering gradient on "Beautiful You" */
+.hero-title span {
+  display: block;
+  background: linear-gradient(90deg, #caffbf 0%, #ffffff 45%, #ffd54f 60%, #caffbf 100%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 6s linear infinite;
+}
+
+@keyframes shimmer {
+  from { background-position: 0% 0; }
+  to   { background-position: -250% 0; }
+}
+
+/* slowly drifting light behind the hero content */
+.hero::before,
+.hero::after {
+  content: "";
   position: absolute;
-  z-index: 2;
-  background: white;
-  padding: 12px 20px;
-  border-radius: 40px;
-  font-weight: 600;
-  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+  border-radius: 50%;
+  filter: blur(70px);
+  pointer-events: none;
+  animation: glowDrift 16s ease-in-out infinite alternate;
 }
 
-.badge-top {
-  top: 45px;
-  left: -20px;
+.hero::before {
+  width: 420px;
+  height: 420px;
+  top: -120px;
+  right: 10%;
+  background: rgba(202, 255, 191, 0.16);
 }
 
-.badge-bottom {
-  bottom: 45px;
-  right: -20px;
+.hero::after {
+  width: 360px;
+  height: 360px;
+  bottom: -120px;
+  left: 5%;
+  background: rgba(255, 213, 79, 0.1);
+  animation-delay: -8s;
 }
 
-/* Slider Indicators */
-.slider-indicators {
+@keyframes glowDrift {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(50px, 40px) scale(1.2); }
+}
+
+/* shine sweep on the main button */
+.btn-primary-custom {
+  position: relative;
+  overflow: hidden;
+  display: inline-block;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.btn-primary-custom::after {
+  content: "";
   position: absolute;
-  bottom: 18px;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  z-index: 3;
+  top: 0;
+  left: -80%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(46, 125, 50, 0.25), transparent);
+  transform: skewX(-20deg);
 }
 
-.indicator {
-  width: 20px;
-  height: 5px;
-  /* background: rgba(255, 255, 255, 0.6); */
-  background: gray;
-  border-radius: 10px;
-  cursor: pointer;
-  transition: all 0.4s ease;
+.btn-primary-custom:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.25);
 }
 
-.indicator.active {
-  width: 40px;
-  background: #fff;
+.btn-primary-custom:hover::after {
+  left: 130%;
+  transition: left 0.7s ease;
 }
 
-/* Responsive */
-@media (max-width: 768px) {
-  .hero-slider {
-    height: 350px;
-  }
+.btn-secondary-custom {
+  display: inline-block;
+}
 
+.btn-secondary-custom:hover {
+  transform: translateY(-4px);
+}
+
+@media (max-width: 576px) {
   .badge-top {
     left: 10px;
+    top: 14px;
+    padding: 9px 14px;
+    font-size: 0.85rem;
   }
 
   .badge-bottom {
     right: 10px;
+    bottom: 14px;
+    padding: 9px 14px;
+    font-size: 0.85rem;
+  }
+
+  .hs-caption {
+    bottom: 22%;
+    padding: 12px 16px;
+    width: 80%;
   }
 }
 
-/* Product Title Glass Overlay */
-.product-title {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  z-index: 2;
-
-  padding: 18px 35px;
-  min-width: 65%;
-  text-align: center;
-
-  background: rgba(255, 255, 255, 0.22);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  border-radius: 18px;
-
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
-
-  opacity: 0;
-  animation: titleFadeIn 1s ease forwards;
-}
-
-.product-title span {
-  display: inline-block;
-  color: #fff;
-  font-size: 20px;
-  /* font-weight: 700; */
-  letter-spacing: 1px;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
-}
-
-.lbl-info {
-  color: #caffbf;
-  margin-top: 10px;
-  font-size: 20px;
-  width: 100%;
-}
-
-/* Title Animation */
-@keyframes titleFadeIn {
-  0% {
-    opacity: 0;
-    transform: translate(-50%, -35%);
-    filter: blur(5px);
-  }
-
-  100% {
+@media (prefers-reduced-motion: reduce) {
+  .hero .premium-badge,
+  .hero-title,
+  .hero-description,
+  .hero-buttons,
+  .hero-stats,
+  .hero-product {
     opacity: 1;
-    transform: translate(-50%, -50%);
-    filter: blur(0);
-  }
-}
-
-/* Mobile Responsive */
-@media (max-width: 768px) {
-  .product-title {
-    min-width: 75%;
-    padding: 13px 20px;
+    animation: none;
   }
 
-  .product-title span {
-    font-size: 20px;
+  .hero-title span,
+  .hero::before,
+  .hero::after,
+  .product-badge,
+  .floating-leaf {
+    animation: none;
+  }
+
+  .hs-slide img {
+    transition: none;
+    transform: none;
   }
 }

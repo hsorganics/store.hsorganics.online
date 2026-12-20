@@ -1,4 +1,5 @@
-// Product cards: info button flips the card, "Enquire" pre-selects the product.
+// Product cards: the info button flips the card.
+// (Add-to-cart buttons are handled in js/cart.js)
 
 function setFlipped(card, flipped) {
   card.classList.toggle("flipped", flipped);
@@ -29,12 +30,6 @@ function initProductCards() {
       }
       setFlipped(card, willFlip);
       return;
-    }
-
-    const enquire = e.target.closest(".js-enquire");
-    if (enquire) {
-      const select = document.querySelector('#enquiryForm select[name="product"]');
-      if (select) select.value = enquire.dataset.product;
     }
   });
 

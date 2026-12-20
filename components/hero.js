@@ -53,146 +53,34 @@ registerComponent("hero", `
       </div>
 
       <div class="col-lg-6">
-            <div class="hero-product">
+        <div class="hero-product">
 
-              <!-- Image Slider -->
-              <div class="hero-slider">
-
-                <img
-                  src="img/organicherbalsoap.png"
-                  alt="Organic Herbal Soap"
-                  class="hero-slide active"
-                />
-
-                <img
-                  src="img/mehndi.png"
-                  alt="Organic Shampoo"
-                  class="hero-slide"
-                />
-
-                <img
-                  src="img/shampoobar.png"
-                  alt="Organic Hair Oil"
-                  class="hero-slide"
-                />
-
-                <img
-                  src="img/ubtan.jpeg"
-                  alt="Organic Products"
-                  class="hero-slide"
-                />
-
-                <img
-                  src="img/nailpaint.png"
-                  alt="Organic Products"
-                  class="hero-slide"
-                />
-
-                <img
-                  src="img/hairgrowthpack.jpeg"
-                  alt="Organic Products"
-                  class="hero-slide"
-                />
-
-                <img
-                  src="img/liptintandblush.png"
-                  alt="Organic Products"
-                  class="hero-slide"
-                />
-
-                <div class="product-title">
-                  <span id="slideProductName">Organic Herbal Soap</span>
-                </div>
-
-              </div>
-
-              <!-- Product Badges -->
-              <div class="product-badge badge-top">🌿 Handmade</div>
-              <div class="product-badge badge-bottom">Chemical Free 🌿</div>
-
-              <!-- Slider Indicators -->
-              <div class="slider-indicators">
-                <span class="indicator active"></span>
-                <span class="indicator"></span>
-                <span class="indicator"></span>
-                <span class="indicator"></span>
-                <span class="indicator"></span>
-                <span class="indicator"></span>
-                <span class="indicator"></span>
-              </div>
-
+          <!-- Auto-sliding product showcase (see js/hero-slider.js). Slides come from data/products.js -->
+          <div class="hero-slider" id="heroSlider" role="region"
+               aria-roledescription="carousel" aria-label="Featured products">
+            <div class="hs-track">
+              ${PRODUCTS.map((p, i) => `
+              <figure class="hs-slide${i === 0 ? " active" : ""}" role="group"
+                      aria-roledescription="slide" aria-label="${i + 1} of ${PRODUCTS.length}">
+                <img src="${p.image}" alt="${p.name.replace(/&/g, "&amp;")}"
+                     ${i === 0 ? "" : 'loading="lazy"'} draggable="false" />
+                <figcaption class="hs-caption"><span>${p.name.replace(/&/g, "&amp;")}</span></figcaption>
+              </figure>`).join("")}
             </div>
-            <label class="lbl-info text-center">Special Pricing Available on Bulk Orders <i class="fa-solid fa-exclamation"></i></label>
+
+            <div class="hs-dots">
+              ${PRODUCTS.map((p, i) => `
+              <button type="button" class="hs-dot${i === 0 ? " active" : ""}"
+                      aria-label="Show ${p.name.replace(/&/g, "&amp;")}"
+                      aria-current="${i === 0}"></button>`).join("")}
+            </div>
           </div>
+
+          <div class="product-badge badge-top">🌿 Handmade</div>
+          <div class="product-badge badge-bottom">Chemical Free 🌿</div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 `);
-document.addEventListener("DOMContentLoaded", function () {
-
-  const slides = document.querySelectorAll(".hero-slide");
-  const indicators = document.querySelectorAll(".indicator");
-  const productName = document.getElementById("slideProductName");
-  const titleContainer = document.querySelector(".product-title");
-
-   const productNames = [
-    "Organic Herbal Soap",
-    "Bridal, Normal & Practice Mehndi Cones",
-    "Organic Shampoo Bar",
-    "Uptan Face Pack",
-    "Halal Nail Paint",
-    "Hair Growth Pack",
-    "Lip Tint and Blush"
-  ];
-  
-
-  let currentIndex = 0;
-  let sliderInterval;
-
-  function showSlide(index) {
-
-    slides.forEach((slide, i) => {
-      slide.classList.toggle("active", i === index);
-    });
-
-    indicators.forEach((indicator, i) => {
-      indicator.classList.toggle("active", i === index);
-    });
-
-    // Animate product title
-    titleContainer.style.animation = "none";
-    void titleContainer.offsetWidth;
-
-    productName.textContent = productNames[index];
-
-    titleContainer.style.animation =
-      "titleFadeIn 1s ease forwards";
-
-    currentIndex = index;
-  }
-
-  function nextSlide() {
-    let nextIndex = (currentIndex + 1) % slides.length;
-    showSlide(nextIndex);
-  }
-
-  function startSlider() {
-    clearInterval(sliderInterval);
-    sliderInterval = setInterval(nextSlide, 5000);
-  }
-
-  indicators.forEach((indicator, index) => {
-    indicator.addEventListener("click", function () {
-      showSlide(index);
-      startSlider();
-    });
-  });
-
-  if (slides.length > 0) {
-    showSlide(0);
-    startSlider();
-  }
-
-  
-
-});

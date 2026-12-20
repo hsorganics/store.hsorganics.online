@@ -28,14 +28,17 @@
     <link rel="stylesheet" href="css/base.css" />
     <link rel="stylesheet" href="css/header.css" />
     <link rel="stylesheet" href="css/hero.css" />
+    <link rel="stylesheet" href="css/ticker.css" />
     <link rel="stylesheet" href="css/about.css" />
     <link rel="stylesheet" href="css/products.css" />
     <link rel="stylesheet" href="css/stats.css" />
     <link rel="stylesheet" href="css/testimonials.css" />
+    <link rel="stylesheet" href="css/faq.css" />
     <link rel="stylesheet" href="css/enquiry.css" />
     <link rel="stylesheet" href="css/footer.css" />
-    <link rel="stylesheet" href="css/faq.css" />
     <link rel="stylesheet" href="css/whatsapp.css" />
+    <link rel="stylesheet" href="css/cart.css" />
+    <link rel="stylesheet" href="css/animations.css" />
   </head>
 
   <body>
@@ -43,6 +46,7 @@
     <div data-component="header"></div>
     <main>
       <div data-component="hero"></div>
+      <div data-component="ticker"></div>
       <div data-component="about"></div>
       <div data-component="products"></div>
       <div data-component="stats"></div>
@@ -52,16 +56,20 @@
     </main>
     <div data-component="footer"></div>
     <div data-component="whatsapp-button"></div>
+    <div data-component="cart"></div>
 
     <script
       src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
       integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
       crossorigin="anonymous"
     ></script>
-    <!-- 1. component system  2. components (HTML)  3. behaviour  4. main -->
+    <!-- 1. data + component system  2. components (HTML)  3. behaviour  4. main -->
+    <script src="data/site.js"></script>
+    <script src="data/products.js"></script>
     <script src="js/components.js"></script>
     <script src="components/header.js"></script>
     <script src="components/hero.js"></script>
+    <script src="components/ticker.js"></script>
     <script src="components/about.js"></script>
     <script src="components/products.js"></script>
     <script src="components/stats.js"></script>
@@ -70,11 +78,16 @@
     <script src="components/enquiry.js"></script>
     <script src="components/footer.js"></script>
     <script src="components/whatsapp-button.js"></script>
+    <script src="components/cart.js"></script>
     <script src="js/navbar.js"></script>
     <script src="js/scroll-effects.js"></script>
     <script src="js/counters.js"></script>
+    <script src="js/hero-slider.js"></script>
     <script src="js/product-cards.js"></script>
+    <script src="js/reviews.js"></script>
     <script src="js/faq.js"></script>
+    <script src="js/form-api.js"></script>
+    <script src="js/cart.js"></script>
     <script src="js/enquiry-form.js"></script>
     <script src="js/main.js"></script>
   </body>

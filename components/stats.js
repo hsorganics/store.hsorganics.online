@@ -1,7 +1,7 @@
 // Component: stats
 // Edit the HTML between the backticks.
 registerComponent("stats", `
-<section class="stats">
+<section class="stats reveal">
   <div class="container">
     <div class="row text-center g-4">
       <div class="col-6 col-md-3">

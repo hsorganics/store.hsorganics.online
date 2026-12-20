@@ -103,6 +103,44 @@ h2.section-title {
   transform: translateY(0);
 }
 
+/* growing underline under every section heading */
+h2.section-title::after {
+  content: "";
+  display: block;
+  width: 80px;
+  height: 4px;
+  margin: 16px auto 0;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--secondary), var(--primary), var(--accent));
+  transform: scaleX(0);
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
+}
+
+.reveal.active h2.section-title::after {
+  transform: scaleX(1);
+}
+
+/* cards inside a revealed section rise in one after another (delay set per card in js/scroll-effects.js) */
+.rv-item {
+  opacity: 0;
+}
+
+.reveal.active .rv-item {
+  opacity: 1;
+  animation: riseIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i, 0) * 0.12s + 0.15s) backwards;
+}
+
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(50px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 @keyframes fadeUp {
   from {
     opacity: 0;
@@ -134,6 +172,21 @@ h2.section-title {
     opacity: 1;
     transform: none;
   }
+
+  .rv-item,
+  .reveal.active .rv-item {
+    opacity: 1;
+    animation: none;
+  }
+
+  h2.section-title::after {
+    transform: scaleX(1);
+    transition: none;
+  }
+}
+
+[hidden] {
+  display: none !important;
 }
 
 /* Small label shown above section headings */

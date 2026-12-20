@@ -192,7 +192,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 11px 20px;
+  padding: 10px 18px;
   border-radius: 50px;
   background: #e6f5e7;
   color: var(--primary-dark);
@@ -364,5 +364,81 @@
   }
   .info-btn {
     animation: none;
+  }
+}
+
+/* ---------- add to cart / stepper on the cards ---------- */
+.add-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 18px;
+  border: 0;
+  border-radius: 50px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: #fff;
+  font-size: 0.88rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 10px 22px rgba(46, 125, 50, 0.28);
+  transition: 0.3s;
+}
+
+.add-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 26px rgba(46, 125, 50, 0.38);
+}
+
+.add-btn:active {
+  transform: scale(0.96);
+}
+
+.add-btn:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.cart-ctl .stepper {
+  display: none;
+}
+
+.cart-ctl.in-cart .add-btn {
+  display: none;
+}
+
+.cart-ctl.in-cart .stepper {
+  display: inline-flex;
+  animation: stepIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes stepIn {
+  from { transform: scale(0.7); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+/* on the green back face */
+.flip-back .add-btn {
+  background: #fff;
+  color: var(--primary-dark);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.2);
+}
+
+.flip-back .add-btn:hover {
+  background: #caffbf;
+}
+
+.flip-back .stepper {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.flip-back .qty-input {
+  color: #fff;
+}
+
+@media (max-width: 400px) {
+  .add-btn {
+    padding: 10px 14px;
+    font-size: 0.82rem;
   }
 }

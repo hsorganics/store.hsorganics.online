@@ -18,3 +18,14 @@ function renderComponents() {
     el.outerHTML = componentRegistry[name];
   });
 }
+
+// Quantity stepper:  [-] 2 [+]   (behaviour is wired up once, in js/cart.js)
+// id = index of the product in PRODUCTS (data/products.js)
+function stepperHTML(id, qty) {
+  return `
+    <div class="stepper" data-id="${id}">
+      <button type="button" class="step-btn" data-step="-1" aria-label="Decrease quantity"><i class="fa-solid fa-minus"></i></button>
+      <input class="qty-input" type="text" inputmode="numeric" value="${qty}" aria-label="Quantity" />
+      <button type="button" class="step-btn" data-step="1" aria-label="Increase quantity"><i class="fa-solid fa-plus"></i></button>
+    </div>`;
+}
