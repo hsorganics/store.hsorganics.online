@@ -6,7 +6,7 @@ registerComponent("stats", `
     <div class="row text-center g-4">
       <div class="col-6 col-md-3">
         <div class="stat">
-          <h3 class="counter" data-target="5000">0</h3>
+          <h3 class="counter" data-target="1000">0</h3>
 
           <p>Happy Customers</p>
         </div>

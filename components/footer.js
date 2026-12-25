@@ -17,8 +17,8 @@ registerComponent(
         <p>Natural Lifestyle Products Made With Love &amp; Purity.</p>
         <div class="socials">
           <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-          <a href="https://wa.me/918169388270" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+          <a href="https://www.instagram.com/hsorganics.store?lqvp=dGZwaDhjYjV0NWtr" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="https://whatsapp.com/channel/0029Vb9Y4FZCMY0M2ZhBUm0G" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
           <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
         </div>
       </div>

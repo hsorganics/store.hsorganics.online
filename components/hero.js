@@ -36,7 +36,7 @@ registerComponent("hero", `
 
         <div class="hero-stats">
           <div class="hero-stat-item">
-            <h3>5000+</h3>
+            <h3>1000+</h3>
             <span>Happy Customers</span>
           </div>
 
